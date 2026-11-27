@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إلى أغلى إنسانة.. مامي ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+  <div class="ambient-bg" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+
+  <!-- Top floating toolbar -->
+  <header class="top-bar">
+    <button id="musicToggle" class="pill-btn" type="button" aria-pressed="false" title="تشغيل أو إيقاف اللحن الهادئ">
+      <span class="pill-icon" aria-hidden="true">🎵</span>
+      <span id="musicLabel">لحن هادئ</span>
+    </button>
+    <button id="openCustomizeBtn" class="pill-btn pill-btn-subtle" type="button" title="تخصيص الاسم والرسالة">
+      <span class="pill-icon" aria-hidden="true">✏️</span>
+      <span>تخصيص الرسالة</span>
+    </button>
+  </header>
+
+  <main class="container">
+    <!-- Hero Section -->
+    <section class="hero card-glass" id="hero">
+      <div class="hero-badge">رسالة خاصة جداً ✨</div>
+      <div class="heart-emblem" aria-hidden="true">
+        <svg viewBox="0 0 120 110" class="emblem-svg">
+          <defs>
+            <linearGradient id="roseGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#e87b88" />
+              <stop offset="100%" stop-color="#c44b5a" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M60 98 C60 98 12 68 12 36 C12 19 25 8 40 8 C50 8 56 14 60 21 C64 14 70 8 80 8 C95 8 108 19 108 36 C108 68 60 98 60 98 Z"
+            fill="url(#roseGrad)"
+          />
+          <path
+            d="M35 28 C28 32 25 40 27 48"
+            fill="none"
+            stroke="rgba(255,255,255,0.45)"
+            stroke-width="4"
+            stroke-linecap="round"
+          />
+        </svg>
+      </div>
+      <h1 class="hero-title">
+        يا <span data-bind="momName">مامي</span>.. حقك عليا ❤️
+      </h1>
+      <p class="hero-subtitle" data-bind="heroSubtitle">
+        عملتلك الصفحة دي مخصوص عشان أقولك إن زعلك غالي أوي عليا، وإن الدنيا كلها متسواش لحظة ضيق في عيونك.
+      </p>
+      <div class="hero-actions">
+        <button id="startJourneyBtn" class="btn btn-primary" type="button">
+          افتحي رسالتي يا <span data-bind="momName">مامي</span> 💌
+        </button>
+      </div>
+      <div class="scroll-hint" aria-hidden="true">انزلي لتحت بالراحة ↓</div>
+    </section>
+
+    <!-- Envelope & Letter Section -->
+    <section class="section" id="letterSection">
+      <div class="section-header">
+        <span class="section-kicker">أول حاجة..</span>
+        <h2>جواب من القلب لست الكل</h2>
+      </div>
+
+      <div class="envelope-stage">
+        <div class="envelope-wrapper" id="envelopeWrapper">
+          <div class="envelope" id="envelope" role="button" tabindex="0" aria-expanded="false" aria-label="اضغطي لفتح الجواب">
+            <div class="envelope-back"></div>
+            <div class="envelope-letter-preview">
+              <span>إلى <strong data-bind="momName">مامي</strong> الغالية...</span>
+            </div>
+            <div class="envelope-left"></div>
+            <div class="envelope-right"></div>
+            <div class="envelope-bottom"></div>
+            <div class="envelope-flap"></div>
+            <div class="wax-seal" aria-hidden="true">🤍</div>
+          </div>
+          <p class="envelope-hint" id="envelopeHint">اضغطي على الجواب عشان يتفتح 💌</p>
+        </div>
+
+        <article class="letter-paper hidden" id="letterPaper" aria-live="polite">
+          <div class="letter-top-ornament" aria-hidden="true">❦</div>
+          <p class="letter-salutation">
+            <span data-bind="momName">مامي</span> حبيبتي وروحي،
+          </p>
+          <div class="letter-body" id="letterBody"></div>
+          <div class="letter-signature">
+            <span>بحبك أكتر من أي حاجة،</span>
+            <strong data-bind="signatureLine">ابنك اللي عمره ما يهون عليه زعلك</strong>
+          </div>
+          <button id="closeLetterBtn" class="btn-text" type="button">طيّ الجواب</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- Appreciation Flip Cards -->
+    <section class="section" id="reasonsSection">
+      <div class="section-header">
+        <span class="section-kicker">دايماً في بالي</span>
+        <h2>حاجات بحبها فيكي ومبقولهاش كفاية</h2>
+        <p class="section-desc">اضغطي على كل كارت عشان تقرئي اللي جواه</p>
+      </div>
+
+      <div class="cards-grid" id="reasonsGrid">
+        <!-- Populated by app.js -->
+      </div>
+    </section>
+
+    <!-- Promises Checklist -->
+    <section class="section" id="promisesSection">
+      <div class="section-header">
+        <span class="section-kicker">كلمة ووعد</span>
+        <h2>وعود بجد.. مش مجرد كلام</h2>
+        <p class="section-desc">علّمي على الوعود اللي تحبي تثبتيها عليا 🌸</p>
+      </div>
+
+      <div class="promises-card card-glass">
+        <ul class="promises-list" id="promisesList">
+          <!-- Populated by app.js -->
+        </ul>
+        <div class="promises-footer" id="promisesStatus">
+          اختاري اللي يطمن قلبك 🤍
+        </div>
+      </div>
+    </section>
+
+    <!-- Forgiveness Interactive Section -->
+    <section class="section" id="forgiveSection">
+      <div class="forgive-card card-glass" id="forgiveCard">
+        <div class="mood-avatar" id="moodAvatar" aria-hidden="true">🥺</div>
+        <h2 class="forgive-title" id="forgiveTitle">
+          ها يا <span data-bind="momName">مامي</span>.. قلبك الأبيض سامحني؟
+        </h2>
+        <p class="forgive-message" id="forgiveMessage">
+          مستني ضحكتك الحلوة ترجع تنور البيت من تاني..
+        </p>
+
+        <div class="forgive-actions" id="forgiveActions">
+          <button id="yesBtn" class="btn btn-primary btn-forgive" type="button">
+            أيوة سامحتك يا قلبي ❤️
+          </button>
+          <button id="noBtn" class="btn btn-soft" type="button">
+            لسه زعلانة شوية 🥺
+          </button>
+        </div>
+
+        <div class="plead-counter hidden" id="pleadCounter"></div>
+      </div>
+
+      <!-- Celebration & Mom Coupons (unlocked after forgiveness) -->
+      <div class="celebration-panel hidden" id="celebrationPanel" aria-live="polite">
+        <div class="celebration-banner card-glass">
+          <div class="celebration-icon" aria-hidden="true">💐</div>
+          <h2>الحمد لله! رضاكي عندي بالدنيا وما فيها 🤍</h2>
+          <p>
+            ربنا يباركلي في عمرك وصحتك ويديمك تاج فوق راسي يا <span data-bind="momName">مامي</span>.
+            وعشان الفرحة تكمل، دي <strong>كوبونات دلع</strong> تقدري تستخدميها في أي وقت ومن غير أي شروط!
+          </p>
+        </div>
+
+        <div class="coupons-grid" id="couponsGrid">
+          <!-- Populated by app.js -->
+        </div>
+
+        <div class="celebration-footer">
+          <button id="replayCelebrationBtn" class="btn btn-soft" type="button">
+            احتفل تاني 🎉
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>اتعمل بكل حب عشان <span data-bind="momName">مامي</span> تبتسم 🌸</p>
+  </footer>
+
+  <!-- Customization Modal -->
+  <div class="modal-backdrop hidden" id="customizeModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modalTitle">تخصيص صفحة المصالحة ✏️</h3>
+        <button id="closeModalBtn" class="icon-close" type="button" aria-label="إغلاق">✕</button>
+      </div>
+      <form id="customizeForm" class="modal-form">
+        <label class="field">
+          <span>بتناديها بإيه؟ (مثلاً: مامي، أمي، ست الكل)</span>
+          <input type="text" id="inputMomName" maxlength="30" required />
+        </label>
+
+        <div class="field-row">
+          <label class="field">
+            <span>اسمك (اختياري)</span>
+            <input type="text" id="inputSenderName" maxlength="30" placeholder="مثلاً: أحمد أو سارة" />
+          </label>
+          <label class="field">
+            <span>الصفة</span>
+            <select id="inputGender">
+              <option value="son">ابنك</option>
+              <option value="daughter">بنتك</option>
+              <option value="neutral">حبيبك / روحك</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="field">
+          <span>جملة البداية</span>
+          <input type="text" id="inputHeroSubtitle" maxlength="180" />
+        </label>
+
+        <label class="field">
+          <span>نص الرسالة (كل سطر هيبقى فقرة)</span>
+          <textarea id="inputLetterText" rows="5"></textarea>
+        </label>
+
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-primary">حفظ وتطبيق ✨</button>
+          <button type="button" id="copyShareBtn" class="btn btn-soft">نسخ رابط مخصص 🔗</button>
+          <button type="button" id="resetDefaultBtn" class="btn-text">استرجاع الافتراضي</button>
+        </div>
+        <p class="share-feedback hidden" id="shareFeedback" role="status"></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
